@@ -1,9 +1,10 @@
 resource "proxmox_download_file" "ubuntu_image" {
-  content_type = "import"
-  datastore_id = "local"
-  node_name    = var.node_name
-  url          = var.ubuntu_image_url
-  file_name    = "resolute-server-cloudimg-amd64.qcow2"
+  content_type        = "import"
+  datastore_id        = "local"
+  node_name           = var.node_name
+  url                 = var.ubuntu_image_url
+  file_name           = "resolute-server-cloudimg-amd64.qcow2"
+  overwrite_unmanaged = true
 }
 
 resource "proxmox_virtual_environment_vm" "vm" {
