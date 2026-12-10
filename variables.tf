@@ -27,10 +27,10 @@ variable "proxmox_api_token" {
   description = "API token id in the format terraform@pve!provider=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 }
 
-variable "ubuntu_image_url" {
+variable "debian_image_url" {
   type        = string
-  default     = "https://cloud-images.ubuntu.com/releases/resolute/release-20261016/ubuntu-26.04-server-cloudimg-amd64.img"
-  description = "URL to the Ubuntu cloud image to be downloaded"
+  default     = "https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-generic-amd64-20261209-2687.qcow2"
+  description = "URL to the Debian cloud image to be downloaded"
 }
 
 variable "ssh_public_key" {

@@ -1,9 +1,9 @@
-resource "proxmox_download_file" "ubuntu_image" {
+resource "proxmox_download_file" "debian_image" {
   content_type        = "import"
   datastore_id        = "local"
   node_name           = var.node_name
-  url                 = var.ubuntu_image_url
-  file_name           = "resolute-server-cloudimg-amd64.qcow2"
+  url                 = var.debian_image_url
+  file_name           = "debian-13-generic-amd64.qcow2"
   overwrite_unmanaged = true
 }
 
@@ -23,7 +23,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   disk {
     datastore_id = var.datastore_id
     interface    = "scsi0"
-    import_from  = proxmox_download_file.ubuntu_image.id
+    import_from  = proxmox_download_file.debian_image.id
     size         = each.value.disk
   }
 
@@ -40,7 +40,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
       }
     }
     user_account {
-      username = "ubuntu"
+      username = "debian"
       keys     = [var.ssh_public_key]
     }
   }
