@@ -1,19 +1,16 @@
-<h1 align="center">
-terraform-proxmox
-</h1>
+# terraform-proxmox
 
-<p align="center">
-IaC for Proxmox using Terraform
-<br>
+Deploy Debian 13 virtual machines on Proxmox using Terraform and Cloud-Init.
 
-### Requirements
+## Requirements
 
-- Proxmox VE on ZFS
-- Proxmox CA (`/etc/pve/pve-root-ca.pem`) added to your system
+- Terraform
+- Proxmox VE with ZFS
+- Proxmox CA certificate (`/etc/pve/pve-root-ca.pem` on the Proxmox host) trusted by the machine running Terraform
 
-### Add Terraform user and role
+## Create the Terraform user and API token
 
-Run on the Proxmox host:
+Run these commands on the Proxmox host to create a dedicated user, grant it the required permissions and generate an API token for Terraform.
 
 ```bash
 pveum user add terraform@pve
@@ -22,15 +19,24 @@ pveum acl modify / --users terraform@pve --roles Terraform
 pveum user token add terraform@pve provider --privsep 0
 ```
 
-### Usage
+Save the token secret from the last command. You will need it in `terraform.tfvars`.
+
+## Usage
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars
 ```
 
-Put the Proxmox URL, api token and SSH key in `terraform.tfvars`
+Set these values in `terraform.tfvars`:
+
+- `proxmox_api_url` — Proxmox API endpoint, e.g. `https://pve.example.com:8006`.
+- `proxmox_api_token` — Use `terraform@pve!provider=TOKEN_SECRET`, replacing `TOKEN_SECRET` with the saved secret.
+- `ssh_public_key` — SSH public key for accessing the VMs.
+
+See [variables.tf](variables.tf) for optional settings and VM definitions.
 
 ```bash
 terraform init
+terraform plan
 terraform apply
 ```
