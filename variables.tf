@@ -29,7 +29,7 @@ variable "proxmox_api_token" {
 
 variable "debian_image_url" {
   type        = string
-  default     = "https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-generic-amd64-20261209-2687.qcow2"
+  default     = "https://cloud.debian.org/images/cloud/trixie/20261209-2687/debian-13-genericcloud-amd64-20261209-2687.qcow2"
   description = "URL to the Debian cloud image to be downloaded"
 }
 
