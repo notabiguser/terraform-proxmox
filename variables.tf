@@ -50,6 +50,8 @@ variable "vms" {
     control-plane-02 = { cores = 4, memory = 4096, disk = 20, ip = "192.168.1.102/24" }
     control-plane-03 = { cores = 4, memory = 4096, disk = 20, ip = "192.168.1.103/24" }
     worker-01        = { cores = 4, memory = 4096, disk = 20, ip = "192.168.1.104/24" }
+    worker-02        = { cores = 4, memory = 4096, disk = 20, ip = "192.168.1.105/24" }
+    worker-03        = { cores = 4, memory = 4096, disk = 20, ip = "192.168.1.106/24" }
   }
   description = "Map of virtual machines and their hardware and network configuration"
 }
