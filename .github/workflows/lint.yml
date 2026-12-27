@@ -1,4 +1,5 @@
 name: Lint
+
 on:
   push:
     branches:
@@ -8,6 +9,7 @@ on:
       - "**/*.tf"
       - "**/*.tfvars"
       - ".terraform.lock.hcl"
+
   pull_request:
     paths:
       - ".github/workflows/lint.yml"
@@ -20,7 +22,7 @@ permissions:
 
 jobs:
   tflint:
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout source code
@@ -33,3 +35,24 @@ jobs:
 
       - name: Run TFLint
         run: tflint -f compact
+
+  terraform:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive -diff
+
+      - name: Initialize Terraform
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate configuration
+        run: terraform validate
