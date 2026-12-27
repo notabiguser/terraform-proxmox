@@ -21,6 +21,12 @@ variable "gateway" {
   description = "Gateway IP address for the VM network"
 }
 
+variable "network_bridge" {
+  type        = string
+  default     = "vmbr0"
+  description = "Name of the Proxmox network bridge used by the VMs"
+}
+
 variable "proxmox_api_token" {
   type        = string
   sensitive   = true
