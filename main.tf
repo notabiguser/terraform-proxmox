@@ -3,6 +3,8 @@ resource "proxmox_download_file" "debian_image" {
   datastore_id        = "local"
   node_name           = var.node_name
   url                 = var.debian_image_url
+  checksum_algorithm  = "sha512"
+  checksum            = var.debian_image_sha512
   file_name           = "debian-13-genericcloud-amd64.qcow2"
   overwrite_unmanaged = true
 }

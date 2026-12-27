@@ -39,6 +39,17 @@ variable "debian_image_url" {
   description = "URL to the Debian cloud image to be downloaded"
 }
 
+variable "debian_image_sha512" {
+  type        = string
+  default     = "5edd7292735159fc16780bd3a4316e35a3efd1cfd0bf4f8696ebb59142c764d793a4b274bbae704c7cf63b8de8dc8bff03ac8ec2c4f6e1d5e7bd0d13607afb9b"
+  description = "Expected SHA-512 checksum of the file at debian_image_url"
+
+  validation {
+    condition     = can(regex("^[0-9a-f]{128}$", var.debian_image_sha512))
+    error_message = "debian_image_sha512 must contain exactly 128 lowercase hexadecimal characters."
+  }
+}
+
 variable "ssh_public_key" {
   type        = string
   description = "SSH public key for VM access"
