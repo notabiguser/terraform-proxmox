@@ -7,11 +7,13 @@ on:
       - ".github/workflows/lint.yml"
       - "**/*.tf"
       - "**/*.tfvars"
+      - ".terraform.lock.hcl"
   pull_request:
     paths:
       - ".github/workflows/lint.yml"
       - "**/*.tf"
       - "**/*.tfvars"
+      - ".terraform.lock.hcl"
 
 permissions:
   contents: read
